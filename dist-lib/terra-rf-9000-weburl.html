@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#06090e" />
+    <title>TERRA-RF 9000 PRO — Gmailsiz WebURL APK</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #06090e; color: #e2e8f0; font-family: system-ui, sans-serif; overflow: hidden; }
+      .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: #02050a; border-bottom: 1px solid #1e293b; font-size: 12px; }
+      .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1; min-width: 240px; }
+      .url-input { flex: 1; min-width: 160px; background: #0f172a; border: 1px solid #334155; color: #67e8f9; border-radius: 6px; padding: 4px 8px; font-size: 11px; }
+      .btn { background: #10b981; color: #020617; border: 0; border-radius: 6px; padding: 4px 10px; font-weight: 700; font-size: 11px; cursor: pointer; }
+      .btn-copy { background: #0891b2; color: #fff; }
+      .badge { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
+      iframe { width: 100%; height: calc(100% - 46px); border: 0; display: block; background: #06090e; }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <strong>TERRA-RF 9000 · WEBURL APK</strong>
+      <div class="controls">
+        <input id="terraUrlInput" class="url-input" type="text" value="./terra-rf-9000-standalone.html" aria-label="WebURL" />
+        <button id="terraUpdateBtn" class="btn" type="button">URL GÜNCELLE</button>
+        <button id="terraCopyBtn" class="btn btn-copy" type="button">KOPYALA</button>
+      </div>
+      <span class="badge">GMAİLSİZ · ÜCRETSİZ APİ</span>
+    </div>
+    <iframe
+      id="terraWebUrlFrame"
+      src="./terra-rf-9000-standalone.html"
+      allow="geolocation; bluetooth"
+      referrerpolicy="no-referrer"
+    ></iframe>
+    <script>
+      (function () {
+        var blocked = ["accounts.google.com","mail.google.com","play.google.com","myaccount.google.com","pay.google.com","wallet.google.com"];
+        var frameEl = document.getElementById('terraWebUrlFrame');
+        var inputEl = document.getElementById('terraUrlInput');
+        var updateBtn = document.getElementById('terraUpdateBtn');
+        var copyBtn = document.getElementById('terraCopyBtn');
+
+        function isBlocked(url) {
+          var low = String(url || '').trim().toLowerCase();
+          if (!low) return true;
+          var allowedPrefix =
+            low.indexOf('http://') === 0 ||
+            low.indexOf('https://') === 0 ||
+            low.indexOf('file://') === 0 ||
+            low.indexOf('./') === 0 ||
+            low.indexOf('/') === 0;
+          var hasScheme = /^[a-z][a-z0-9+.-]*:/.test(low);
+          return (hasScheme && !allowedPrefix) || blocked.some(function (d) { return low.indexOf(d) !== -1; });
+        }
+
+        window.TerraWebUrlApi = {
+          gmailAuthRequired: false,
+          billingRequired: false,
+          creditCardRequired: false,
+          redirectToGmail: false,
+          webUrl: "https://ais-pre-kujewge4we7rw2a6pgdbyq-671469952226.europe-west1.run.app",
+          targetUrl: './terra-rf-9000-standalone.html',
+          isBlockedRedirect: isBlocked,
+          updateUrl: function (nextUrl) {
+            var cleaned = String(nextUrl || '').trim();
+            if (!cleaned || isBlocked(cleaned)) return false;
+            window.TerraWebUrlApi.targetUrl = cleaned;
+            window.TerraWebUrlApi.webUrl = cleaned;
+            if (inputEl) inputEl.value = cleaned;
+            if (frameEl) frameEl.src = cleaned;
+            return true;
+          }
+        };
+
+        if (updateBtn && inputEl) {
+          updateBtn.addEventListener('click', function () {
+            window.TerraWebUrlApi.updateUrl(inputEl.value);
+          });
+        }
+        if (copyBtn && inputEl) {
+          copyBtn.addEventListener('click', function () {
+            var val = inputEl.value;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(val).catch(function () {});
+            }
+            copyBtn.textContent = 'KOPYALANDI';
+            setTimeout(function () { copyBtn.textContent = 'KOPYALA'; }, 1800);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

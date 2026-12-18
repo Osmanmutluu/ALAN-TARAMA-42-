@@ -1,0 +1,6 @@
+{
+  "name": "TERRA-RF 9000 - Alan Tarama & Frekans Analizörü",
+  "description": "Profesyonel RF çipli çift/tek çubuklu alan tarama, frekans jeneratörü, 360° radar, jeolojik katman ve derinlik analiz sistemi.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,38 @@
+{
+  "appName": "TERRA-RF 9000 PRO",
+  "packageId": "com.artemis.geoscan.android",
+  "versionName": "9.0.0",
+  "versionCode": 9,
+  "updatedAt": "2026-12-16T13:19:05.363Z",
+  "license": "FREE_OPEN_FIELD_API",
+  "billingRequired": false,
+  "creditCardRequired": false,
+  "gmailAuthRequired": false,
+  "googlePlayRequired": false,
+  "redirectToGmail": false,
+  "blockedRedirectDomains": [
+    "accounts.google.com",
+    "mail.google.com",
+    "play.google.com",
+    "myaccount.google.com",
+    "pay.google.com",
+    "wallet.google.com"
+  ],
+  "publicWebUrl": "https://ais-pre-kujewge4we7rw2a6pgdbyq-671469952226.europe-west1.run.app",
+  "standaloneHtmlUrl": "https://ais-pre-kujewge4we7rw2a6pgdbyq-671469952226.europe-west1.run.app/terra-rf-9000-standalone.html",
+  "webUrlApkLauncherUrl": "https://ais-pre-kujewge4we7rw2a6pgdbyq-671469952226.europe-west1.run.app/terra-rf-9000-weburl.html",
+  "zipPackageUrl": "https://ais-pre-kujewge4we7rw2a6pgdbyq-671469952226.europe-west1.run.app/TERRA-RF-9000-HTML-PAKETI.zip",
+  "androidApkProjectUrl": "https://ais-pre-kujewge4we7rw2a6pgdbyq-671469952226.europe-west1.run.app/TERRA-RF-9000-ANDROID-APK-PROJESI.zip",
+  "standaloneEntry": "./terra-rf-9000-standalone.html",
+  "webUrlEntry": "./terra-rf-9000-weburl.html",
+  "androidAssetEntry": "file:///android_asset/index.html",
+  "javascriptBridgeName": "TerraApkApi",
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.BLUETOOTH_SCAN",
+    "android.permission.BLUETOOTH_CONNECT"
+  ],
+  "satellitesIntegrated": 82
+}
